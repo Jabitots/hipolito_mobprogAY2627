@@ -1,7 +1,7 @@
-import 'custom_text.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import 'custom_text.dart';
 
 class Notification extends StatelessWidget {
   const Notification({
@@ -9,11 +9,13 @@ class Notification extends StatelessWidget {
     required this.name,
     required this.post,
     required this.description,
+    this.imagePath = '',
   });
 
   final String name;
   final String post;
   final String description;
+  final String imagePath;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,13 @@ class Notification extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Icon(Icons.person, size: ScreenUtil().setSp(50)),
+          ClipOval(
+            child: _buildNotificationImage(
+              imagePath,
+              ScreenUtil().setSp(50),
+              ScreenUtil().setSp(50),
+            ),
+          ),
           SizedBox(width: ScreenUtil().setWidth(10)),
           Expanded(
             child: Column(
@@ -52,4 +60,47 @@ class Notification extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildNotificationImage(String? path, double width, double height) {
+  final imagePath = path?.trim() ?? '';
+  if (imagePath.isEmpty) {
+    return _notificationImageFallback(width, height);
+  }
+
+  final uri = Uri.tryParse(imagePath);
+  final isNetworkImage =
+      uri != null &&
+      (uri.scheme.toLowerCase() == 'http' ||
+          uri.scheme.toLowerCase() == 'https') &&
+      uri.host.isNotEmpty;
+  if (isNetworkImage) {
+    return Image.network(
+      imagePath,
+      width: width,
+      height: height,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) =>
+          _notificationImageFallback(width, height),
+    );
+  }
+
+  return Image.asset(
+    imagePath,
+    width: width,
+    height: height,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) =>
+        _notificationImageFallback(width, height),
+  );
+}
+
+Widget _notificationImageFallback(double width, double height) {
+  return Container(
+    width: width,
+    height: height,
+    color: Colors.grey.shade200,
+    alignment: Alignment.center,
+    child: Icon(Icons.person_outline, color: Colors.grey.shade600),
+  );
 }

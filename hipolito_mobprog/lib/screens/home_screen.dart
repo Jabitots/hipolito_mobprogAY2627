@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
 import '../screens/notification_screen.dart';
+import '../screens/profile_screen.dart';
 import '../widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -16,7 +17,6 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
-
 
   static const String _appName = 'PhaseBook';
 
@@ -63,15 +63,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           const NewsFeedScreen(),
           const NotificationScreen(),
-          // Enhancement 3: Screen para sa 3rd BottomNavigationBarItem
-          Center(
-            child: CustomText(
-              text: 'JB Hipolito',
-              fontSize: ScreenUtil().setSp(20),
-              color: FB_PRIMARY,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+          const ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

@@ -19,11 +19,14 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/cookie_post.jpg
     - assets/images/gta6.jpg
     - assets/images/jason.jpg
     - assets/images/jb.jpg
+    - assets/images/jb_cover.jpg
     - assets/images/tony_profile.jpg
     - assets/images/tony_post.jpg
+    - assets/images/ticket_post.jpg
     - assets/images/cooper_profile.jpg
     - assets/images/cooper_post.jpg
     - assets/images/peter_profile.jpg

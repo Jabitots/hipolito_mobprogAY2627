@@ -43,11 +43,11 @@ class NewsFeedCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 ClipOval(
-                  child: Image.asset(
+                  child: _buildPostImage(
                     userAvatar,
                     width: ScreenUtil().setSp(40),
                     height: ScreenUtil().setSp(40),
-                    fit: BoxFit.cover,
+                    fallbackIcon: Icons.person_outline,
                   ),
                 ),
 
@@ -102,24 +102,15 @@ class NewsFeedCard extends StatelessWidget {
 
             // Dynamic Media / Placeholder
             if (hasImage)
-              imagePath != null && imagePath!.isNotEmpty
-                  ? squareImage
-                        ? AspectRatio(
-                            aspectRatio: 1,
-                            child: Image.asset(
-                              imagePath!,
-                              width: double.infinity,
-                              fit: BoxFit.cover,
-                            ),
-                          )
-                        : Image.asset(
-                            imagePath!,
-                            width: double.infinity,
-                            fit: BoxFit.cover,
-                          )
-                  : SizedBox(
+              squareImage
+                  ? AspectRatio(
+                      aspectRatio: 1,
+                      child: _buildPostImage(imagePath, width: double.infinity),
+                    )
+                  : _buildPostImage(
+                      imagePath,
+                      width: double.infinity,
                       height: ScreenUtil().setHeight(200),
-                      child: const Placeholder(),
                     ),
 
             SizedBox(height: ScreenUtil().setHeight(10)),
@@ -231,11 +222,11 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               children: [
                 ClipOval(
-                  child: Image.asset(
+                  child: _buildPostImage(
                     'assets/images/jb.jpg',
                     width: ScreenUtil().setSp(30),
                     height: ScreenUtil().setSp(30),
-                    fit: BoxFit.cover,
+                    fallbackIcon: Icons.person_outline,
                   ),
                 ),
 
@@ -321,4 +312,56 @@ class NewsFeedCard extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildPostImage(
+  String? path, {
+  double? width,
+  double? height,
+  IconData fallbackIcon = Icons.image_not_supported_outlined,
+}) {
+  final imagePath = path?.trim() ?? '';
+  if (imagePath.isEmpty) {
+    return _postImageFallback(width, height, fallbackIcon);
+  }
+
+  final uri = Uri.tryParse(imagePath);
+  final isNetworkImage =
+      uri != null &&
+      (uri.scheme.toLowerCase() == 'http' ||
+          uri.scheme.toLowerCase() == 'https') &&
+      uri.host.isNotEmpty;
+  if (isNetworkImage) {
+    return Image.network(
+      imagePath,
+      width: width,
+      height: height,
+      fit: BoxFit.cover,
+      errorBuilder: (context, error, stackTrace) =>
+          _postImageFallback(width, height, fallbackIcon),
+    );
+  }
+
+  return Image.asset(
+    imagePath,
+    width: width,
+    height: height,
+    fit: BoxFit.cover,
+    errorBuilder: (context, error, stackTrace) =>
+        _postImageFallback(width, height, fallbackIcon),
+  );
+}
+
+Widget _postImageFallback(
+  double? width,
+  double? height,
+  IconData fallbackIcon,
+) {
+  return Container(
+    width: width,
+    height: height,
+    color: Colors.grey.shade200,
+    alignment: Alignment.center,
+    child: Icon(fallbackIcon, color: Colors.grey.shade600),
+  );
 }
