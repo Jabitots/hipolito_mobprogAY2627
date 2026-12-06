@@ -280,44 +280,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       crossAxisSpacing: 10,
       mainAxisSpacing: 10,
       crossAxisCount: 2,
-      children: [
-        Image.network(
-          'https://picsum.photos/id/237/400/400',
-          fit: BoxFit.cover,
-          errorBuilder: (_, _, _) =>
-              const Center(child: Icon(Icons.image_not_supported)),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/id/1025/400/400',
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) =>
-                const Center(child: Icon(Icons.image_not_supported)),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[200],
-          child: Image.network(
-            'https://picsum.photos/id/1074/400/400',
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) =>
-                const Center(child: Icon(Icons.image_not_supported)),
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
-          child: Image.network(
-            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
-            fit: BoxFit.cover,
-            errorBuilder: (_, _, _) =>
-                const Center(child: Icon(Icons.image_not_supported)),
-          ),
-        ),
-      ],
+      children: const [
+        'assets/images/jb.jpg',
+        'assets/images/jb_cover.jpg',
+        'assets/images/cookie_post.jpg',
+        'assets/images/ticket_post.jpg',
+      ].map((path) => Image.asset(path, fit: BoxFit.cover)).toList(),
     );
   }
 }
