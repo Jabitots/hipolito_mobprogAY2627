@@ -1,7 +1,7 @@
-import '../widgets/custom_info.dart' as notif;
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -14,63 +14,93 @@ class _NotificationScreenState extends State<NotificationScreen> {
   static const List<Map<String, String>> notifications = [
     {
       'name': 'NBA',
-      'post': 'Updated Standings',
-      'description': 'Just now',
-      'imagePath': 'assets/images/nba_profile.jpg',
+      'post': 'a new photo',
+      'description': 'Updated Standings',
+      'date': 'Just now',
+      'likes': '100',
+      'profileImageUrl': 'assets/images/nba_profile.jpg',
+      'imageUrl': 'assets/images/nba_post.jpg',
     },
     {
       'name': 'Nvidia',
-      'post': 'Bumalik na ko erp',
-      'description': 'Just now',
-      'imagePath': 'https://picsum.photos/id/1005/200/200',
+      'post': 'a new photo',
+      'description': 'Bumalik na ko erp',
+      'date': 'Just now',
+      'likes': '10',
+      'profileImageUrl': 'https://picsum.photos/id/1005/200/200',
+      'imageUrl': 'assets/images/nvidia_post.jpg',
     },
     {
       'name': 'Dunkin Donuts',
-      'post': 'Bibili ka? o bibili ka',
-      'description': '4 mins ago',
-      'imagePath': 'assets/images/dunkin_profile.jpeg',
+      'post': 'a new photo',
+      'description': 'Bibili ka? o bibili ka',
+      'date': '4 mins ago',
+      'likes': '40',
+      'profileImageUrl': 'assets/images/dunkin_profile.jpeg',
+      'imageUrl': 'assets/images/dunkin_post.jpg',
     },
     {
       'name': 'Mcdo',
-      'post': 'Bagong branch sa tacloban',
-      'description': '20 mins ago',
-      'imagePath': 'assets/images/mcdo_profile.jpg',
+      'post': 'a new photo',
+      'description': 'Bagong branch sa tacloban',
+      'date': '20 mins ago',
+      'likes': '100',
+      'profileImageUrl': 'assets/images/mcdo_profile.jpg',
+      'imageUrl': 'assets/images/mcdo_post.jpg',
     },
     {
       'name': 'Dr. Doom',
-      'post': 'I AM DOOM!!',
-      'description': '26 mins ago',
-      'imagePath': 'assets/images/doom_profile.jpg',
+      'post': 'a new photo',
+      'description': 'I AM DOOM!!',
+      'date': '26 mins ago',
+      'likes': '995',
+      'profileImageUrl': 'assets/images/doom_profile.jpg',
+      'imageUrl': 'assets/images/doom_post.jpg',
     },
     {
       'name': 'KFC',
-      'post': 'Collect them all',
-      'description': '45 mins ago',
-      'imagePath': 'assets/images/kfc_profile.jpg',
+      'post': 'a new photo',
+      'description': 'Collect them all',
+      'date': '45 mins ago',
+      'likes': '80',
+      'profileImageUrl': 'assets/images/kfc_profile.jpg',
+      'imageUrl': 'assets/images/kfc_post.jpg',
     },
     {
       'name': 'Kyrie Irving',
-      'post': 'Panalo na naman?',
-      'description': '21 hrs ago',
-      'imagePath': 'assets/images/kyrie_profile.jpg',
+      'post': 'a new photo',
+      'description': 'Panalo na naman?',
+      'date': '21 hrs ago',
+      'likes': '890',
+      'profileImageUrl': 'assets/images/kyrie_profile.jpg',
+      'imageUrl': 'assets/images/kyrie_post.jpg',
     },
     {
       'name': 'Cooper Flagg',
-      'post': 'MVP!!',
-      'description': '22 hrs ago',
-      'imagePath': 'assets/images/cooper_profile.jpg',
+      'post': 'a new photo',
+      'description': 'MVP!!',
+      'date': '22 hrs ago',
+      'likes': '550',
+      'profileImageUrl': 'assets/images/cooper_profile.jpg',
+      'imageUrl': 'assets/images/cooper_post.jpg',
     },
     {
       'name': 'Peter Parker',
-      'post': 'Di nag aaya, gusto ko sumali sa movie',
-      'description': 'November 27',
-      'imagePath': 'assets/images/peter_profile.jpg',
+      'post': 'a new photo',
+      'description': 'Di nag aaya, gusto ko sumali sa movie',
+      'date': 'November 27',
+      'likes': '967',
+      'profileImageUrl': 'assets/images/peter_profile.jpg',
+      'imageUrl': 'assets/images/peter_post.jpg',
     },
     {
       'name': 'Tony Stark',
-      'post': 'Panahon na para maging kalaban',
-      'description': 'November 25',
-      'imagePath': 'assets/images/tony_profile.jpg',
+      'post': 'a new photo',
+      'description': 'Panahon na para maging kalaban',
+      'date': 'November 25',
+      'likes': '700',
+      'profileImageUrl': 'assets/images/tony_profile.jpg',
+      'imageUrl': 'assets/images/tony_post.jpg',
     },
   ];
 
@@ -84,11 +114,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(height: 1),
         itemBuilder: (context, index) {
           final item = notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: item['name']!,
             post: item['post']!,
             description: item['description']!,
-            imagePath: item['imagePath'] ?? '',
+            date: item['date']!,
+            numOfLikes: int.parse(item['likes']!),
+            profileImageUrl: item['profileImageUrl'] ?? '',
+            imageUrl: item['imageUrl'] ?? '',
           );
         },
       ),

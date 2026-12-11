@@ -1,106 +1,99 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
+import 'post_card.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+class CustomInformation extends StatelessWidget {
+  const CustomInformation({
     super.key,
     required this.name,
     required this.post,
     required this.description,
-    this.imagePath = '',
+    required this.date,
+    required this.numOfLikes,
+    this.profileImageUrl = '',
+    this.imageUrl = '',
+    this.atProfile = false,
   });
 
   final String name;
-  final String post;
-  final String description;
-  final String imagePath;
+  final String post; // Post title
+  final String description; // Post content
+  final String date;
+  final int numOfLikes;
+  final String profileImageUrl;
+  final String imageUrl;
+  final bool atProfile;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        children: [
-          ClipOval(
-            child: _buildNotificationImage(
-              imagePath,
-              ScreenUtil().setSp(50),
-              ScreenUtil().setSp(50),
+    return InkWell(
+      onTap: atProfile
+          ? null
+          : () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => DetailScreen(
+                    userName: name,
+                    postContent: description,
+                    date: date,
+                    numOfLikes: numOfLikes,
+                    imageUrl: imageUrl,
+                    profileImageUrl: profileImageUrl,
+                  ),
+                ),
+              );
+            },
+      child: Padding(
+        padding: EdgeInsets.all(ScreenUtil().setSp(15)),
+        child: Row(
+          children: [
+            ClipOval(
+              child: buildAppImage(
+                profileImageUrl,
+                width: ScreenUtil().setSp(50),
+                height: ScreenUtil().setSp(50),
+                fallbackIcon: Icons.person,
+              ),
             ),
-          ),
-          SizedBox(width: ScreenUtil().setWidth(10)),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(20),
-                  color: Colors.black,
-                  fontWeight: FontWeight.w800,
-                ),
-                CustomText(
-                  text: 'Posted: $post',
-                  fontSize: ScreenUtil().setSp(13),
-                  color: Colors.black,
-                ),
-                CustomText(
-                  text: description,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.black,
-                  fontStyle: FontStyle.italic,
-                ),
-              ],
+            SizedBox(width: ScreenUtil().setWidth(10)),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(20),
+                    color: Colors.black,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  CustomText(
+                    text: 'Posted: $post',
+                    fontSize: ScreenUtil().setSp(13),
+                    color: Colors.black,
+                  ),
+                  CustomText(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.black,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  SizedBox(height: ScreenUtil().setHeight(5)),
+                  CustomText(
+                    text: date,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.grey,
+                  ),
+                ],
+              ),
             ),
-          ),
-          const Icon(Icons.more_horiz),
-        ],
+            const Icon(Icons.more_horiz),
+          ],
+        ),
       ),
     );
   }
-}
-
-Widget _buildNotificationImage(String? path, double width, double height) {
-  final imagePath = path?.trim() ?? '';
-  if (imagePath.isEmpty) {
-    return _notificationImageFallback(width, height);
-  }
-
-  final uri = Uri.tryParse(imagePath);
-  final isNetworkImage =
-      uri != null &&
-      (uri.scheme.toLowerCase() == 'http' ||
-          uri.scheme.toLowerCase() == 'https') &&
-      uri.host.isNotEmpty;
-  if (isNetworkImage) {
-    return Image.network(
-      imagePath,
-      width: width,
-      height: height,
-      fit: BoxFit.cover,
-      errorBuilder: (context, error, stackTrace) =>
-          _notificationImageFallback(width, height),
-    );
-  }
-
-  return Image.asset(
-    imagePath,
-    width: width,
-    height: height,
-    fit: BoxFit.cover,
-    errorBuilder: (context, error, stackTrace) =>
-        _notificationImageFallback(width, height),
-  );
-}
-
-Widget _notificationImageFallback(double width, double height) {
-  return Container(
-    width: width,
-    height: height,
-    color: Colors.grey.shade200,
-    alignment: Alignment.center,
-    child: Icon(Icons.person_outline, color: Colors.grey.shade600),
-  );
 }

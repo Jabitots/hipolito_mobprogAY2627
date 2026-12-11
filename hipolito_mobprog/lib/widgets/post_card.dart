@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 
 class NewsFeedCard extends StatelessWidget {
@@ -33,7 +34,24 @@ class NewsFeedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
-      child: Padding(
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => DetailScreen(
+                userName: userName,
+                postContent: postContent,
+                date: date,
+                numOfLikes: numOfLikes,
+                imageUrl: hasImage ? imagePath ?? '' : '',
+                profileImageUrl: userAvatar,
+              ),
+            ),
+          );
+        },
+        child: Padding(
         padding: EdgeInsets.all(ScreenUtil().setSp(10)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -43,7 +61,7 @@ class NewsFeedCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 ClipOval(
-                  child: _buildPostImage(
+                  child: buildAppImage(
                     userAvatar,
                     width: ScreenUtil().setSp(40),
                     height: ScreenUtil().setSp(40),
@@ -105,9 +123,9 @@ class NewsFeedCard extends StatelessWidget {
               squareImage
                   ? AspectRatio(
                       aspectRatio: 1,
-                      child: _buildPostImage(imagePath, width: double.infinity),
+                      child: buildAppImage(imagePath, width: double.infinity),
                     )
-                  : _buildPostImage(
+                  : buildAppImage(
                       imagePath,
                       width: double.infinity,
                       height: ScreenUtil().setHeight(200),
@@ -222,7 +240,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               children: [
                 ClipOval(
-                  child: _buildPostImage(
+                  child: buildAppImage(
                     'assets/images/jb.jpg',
                     width: ScreenUtil().setSp(30),
                     height: ScreenUtil().setSp(30),
@@ -310,11 +328,13 @@ class NewsFeedCard extends StatelessWidget {
           ],
         ),
       ),
+      ),
     );
   }
 }
 
-Widget _buildPostImage(
+// Shared image loader for asset and network images.
+Widget buildAppImage(
   String? path, {
   double? width,
   double? height,
